@@ -1,9 +1,8 @@
 "use client";
-import { useEffect, useRef, useState, ViewTransition } from 'react';
+import { useEffect, useState, ViewTransition } from 'react';
 import { SplitText } from '@/components/motion/SplitText';
 import { ArrowLeft, ExternalLink, Layers, Zap, Database, Check, ArrowRight, X, ChevronLeft, ChevronRight } from 'lucide-react'
-import { m, AnimatePresence, useScroll, useTransform } from 'motion/react'
-import { useHydratedReducedMotion } from '@/components/motion/useHydratedReducedMotion'
+import { m, AnimatePresence } from 'motion/react'
 import { useScrollLock } from '@/components/motion/SmoothScroll'
 import { fadeInUp, staggerContainer, projectImageTransitionName } from '@/lib/motion'
 import Image from 'next/image';
@@ -157,16 +156,10 @@ function ImageLightbox({ images, initialIndex, isOpen, onClose }: { images: stri
 
 type AdjacentProject = { slug: string; title: string; imageUrl: string | null; category: string | null } | null
 
-/** Hero image: morphs in from the /projects card (View Transition) and drifts inside its frame on scroll. */
+/** Hero image: morphs in from the /projects card (View Transition) and is shown whole, since covers carry text near the edges. */
 function HeroImage({ src, alt, slug, onOpen }: { src: string; alt: string; slug: string; onOpen: () => void }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const reduce = useHydratedReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['-6%', '6%'])
-
   return (
     <m.div
-      ref={ref}
       variants={fadeInUp}
       className="w-full aspect-video md:aspect-[16/9] bg-surface-alt rounded-lg overflow-hidden relative border border-line shadow-lg hover:shadow-2xl transition-motion-safe cursor-pointer group"
       onClick={onOpen}
@@ -177,14 +170,14 @@ function HeroImage({ src, alt, slug, onOpen }: { src: string; alt: string; slug:
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onOpen())}
     >
       <ViewTransition name={projectImageTransitionName(slug)} share="project-morph">
-        <m.div style={{ y, scale: 1.14 }} className="absolute inset-0">
+        <div className="absolute inset-0">
           <Image src={src}
                alt={alt}
                fill
                preload
                sizes="(max-width: 1280px) 100vw, 1280px"
-               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-        </m.div>
+               className="w-full h-full object-cover" />
+        </div>
       </ViewTransition>
       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
         <div className="bg-surface/90 p-4 rounded-full backdrop-blur-sm opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-[opacity,scale] duration-300">
