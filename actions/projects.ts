@@ -265,15 +265,20 @@ export const getProjectBySlug = cache(async (slug: string) => {
                     .select("*")
                     .in("id", project.media_ids);
                 if (galleryMedia) {
-                    (project as any).gallery_media = galleryMedia;
-                    (project as any).additionalImages = galleryMedia.map((m: any) => m.url);
+                    // .in() returns rows in no particular order; restore the order set in the admin
+                    const mediaIds: string[] = project.media_ids;
+                    const ordered = mediaIds.flatMap((id) => galleryMedia.find((media) => media.id === id) ?? []);
+                    Object.assign(project, {
+                        gallery_media: ordered,
+                        additionalImages: ordered.map((media) => media.url),
+                    });
                 }
             }
 
             if (project) project.content = sanitizeRichText(project.content);
             return project;
         },
-        [`project-v2-${slug}`],
+        [`project-v3-${slug}`],
         { tags: ["projects", `project-${slug}`] }
     )();
 });

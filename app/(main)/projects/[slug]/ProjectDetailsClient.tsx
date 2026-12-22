@@ -195,6 +195,34 @@ function HeroImage({ src, alt, slug, onOpen }: { src: string; alt: string; slug:
   )
 }
 
+/** Gallery thumbnail: landscape images fill the tile; portrait ones (phone screenshots) get a taller tile and are shown whole. */
+function GalleryTile({ src, alt, onOpen }: { src: string; alt: string; onOpen: () => void }) {
+  const [portrait, setPortrait] = useState(false)
+
+  return (
+    <m.div
+      variants={fadeInUp}
+      className={`group rounded-lg overflow-hidden border border-line relative shadow-md hover:shadow-xl transition-motion-safe duration-500 cursor-pointer ${portrait ? 'bg-surface-alt aspect-[3/4]' : 'bg-surface aspect-video md:aspect-square'}`}
+      data-cursor="Zoom"
+      onClick={onOpen}
+    >
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        onLoad={(e) => setPortrait(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth)}
+        className={`w-full h-full transition-transform duration-700 ${portrait ? 'object-contain p-4 group-hover:scale-105' : 'object-cover group-hover:scale-110'}`}
+      />
+      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center">
+        <div className="bg-surface/95 p-4 rounded-full backdrop-blur-sm shadow-lg opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-[opacity,scale] duration-300">
+          <ExternalLink className="w-6 h-6 text-brand-orange" />
+        </div>
+      </div>
+    </m.div>
+  )
+}
+
 /** Previous / next project cards at the bottom of the case study. */
 function ProjectNav({ prev, next }: { prev: AdjacentProject; next: AdjacentProject }) {
   if (!prev && !next) return null
@@ -392,29 +420,15 @@ export default function ProjectDetailsClient({ project, adjacent = { prev: null,
             </m.div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {project.additionalImages.map((img: string, idx: number) => (
-                    <m.div 
-                      key={idx} 
-                      variants={fadeInUp} 
-                      className="group rounded-lg overflow-hidden border border-line bg-surface aspect-video md:aspect-square relative shadow-md hover:shadow-xl transition-motion-safe duration-500 cursor-pointer"
-                      data-cursor="Zoom"
-                      onClick={() => {
+                    <GalleryTile
+                      key={idx}
+                      src={img}
+                      alt={`${project.title} gallery image ${idx + 1}`}
+                      onOpen={() => {
                         setLightboxIndex(idx + galleryOffset); // main image (if any) is at index 0
                         setLightboxOpen(true);
                       }}
-                    >
-                        <Image 
-                            src={img} 
-                            alt={`${project.title} gallery image ${idx + 1}`} 
-                            fill
-                            sizes='(max-width: 768px) 100vw, (max-width: 1200px) 0vw, 33vw'
-                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
-                        />
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center">
-                          <div className="bg-surface/95 p-4 rounded-full backdrop-blur-sm shadow-lg opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-[opacity,scale] duration-300">
-                            <ExternalLink className="w-6 h-6 text-brand-orange" />
-                          </div>
-                        </div>
-                    </m.div>
+                    />
                 ))}
             </div>
         </div>
