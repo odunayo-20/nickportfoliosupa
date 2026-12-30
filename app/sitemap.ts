@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { createStaticClient } from "@/lib/server";
+import { getPublishedPosts } from "@/actions/blog";
+import { getPublishedProjects } from "@/actions/projects";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
@@ -8,23 +9,15 @@ const BASE_URL =
  * Dynamically generates sitemap.xml for Google Search Console.
  * Static routes are always included; blog posts and projects are fetched
  * from Supabase so every published slug is automatically indexed.
+ *
+ * Next.js caches this route at build time. The fetchers below are tagged ("posts", "projects"),
+ * so saving a post or project in the admin also refreshes the sitemap, without a deploy.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const supabase = createStaticClient();
-
-  // ── Fetch published blog post slugs ──────────────────────────────────────
-  const { data: posts } = await supabase
-    .from("posts")
-    .select("slug, updated_at, created_at")
-    .eq("status", "published")
-    .order("created_at", { ascending: false });
-
-  // ── Fetch published project slugs ─────────────────────────────────────────
-  const { data: projects } = await supabase
-    .from("projects")
-    .select("slug, updated_at, created_at")
-    .eq("status", "published")
-    .order("created_at", { ascending: false });
+  const [posts, projects] = await Promise.all([
+    getPublishedPosts(),
+    getPublishedProjects(),
+  ]);
 
   // ── Static routes ─────────────────────────────────────────────────────────
   const staticRoutes: MetadataRoute.Sitemap = [

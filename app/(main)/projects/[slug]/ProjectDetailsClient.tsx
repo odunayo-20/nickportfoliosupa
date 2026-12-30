@@ -331,7 +331,7 @@ export default function ProjectDetailsClient({ project, adjacent = { prev: null,
                     <div className="flex flex-col gap-3">
                         {project.live_url && (
                         <a href={project.live_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-orange flex items-center gap-2 hover:gap-3 transition-all w-fit">
-                            Live App <ExternalLink className="w-4 h-4" />
+                            Website <ExternalLink className="w-4 h-4" />
                         </a>
                         )}
                         {project.github_url && (
