@@ -8,12 +8,13 @@ export type Theme = 'light' | 'dark'
 import { THEME_STORAGE_KEY as KEY } from './theme-script'
 
 const read = (): Theme => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
+/** The saved choice; dark when nothing is saved (keep in step with THEME_INIT_SCRIPT). */
 const readChoice = (): ThemeChoice => {
   try {
     const v = localStorage.getItem(KEY)
-    return v === 'light' || v === 'dark' ? v : 'system'
+    return v === 'light' || v === 'system' ? v : 'dark'
   } catch {
-    return 'system'
+    return 'dark'
   }
 }
 const systemTheme = (): Theme => (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
@@ -41,8 +42,7 @@ const subscribe = (l: () => void) => { wire(); listeners.add(l); return () => li
  */
 export function setThemeChoice(choice: ThemeChoice, origin?: { x: number; y: number }) {
   try {
-    if (choice === 'system') localStorage.removeItem(KEY)
-    else localStorage.setItem(KEY, choice)
+    localStorage.setItem(KEY, choice)
   } catch {}
   const next: Theme = choice === 'system' ? systemTheme() : choice
   const root = document.documentElement
@@ -67,7 +67,7 @@ export function setThemeChoice(choice: ThemeChoice, origin?: { x: number; y: num
 }
 
 export function useTheme() {
-  const theme = useSyncExternalStore(subscribe, read, () => 'light' as Theme)
-  const choice = useSyncExternalStore(subscribe, readChoice, () => 'system' as ThemeChoice)
+  const theme = useSyncExternalStore(subscribe, read, () => 'dark' as Theme)
+  const choice = useSyncExternalStore(subscribe, readChoice, () => 'dark' as ThemeChoice)
   return { theme, choice }
 }
