@@ -8,7 +8,7 @@ export type PostSummary = {
   slug: string
   title: string
   category?: string | null
-  excerpt?: string | null
+  summary?: string | null
   cover_image_url?: string | null
   image_url?: string | null
   created_at?: string | null

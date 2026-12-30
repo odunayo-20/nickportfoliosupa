@@ -15,7 +15,7 @@ const AboutClient = () => {
   return (
     <>
      <m.header 
-        className="bg-brand-green text-white pt-20 pb-32"
+        className="bg-brand-green text-white pt-20 pb-32 overflow-x-clip"
         initial="hidden"
         animate="visible"
         variants={staggerContainer}
@@ -29,7 +29,7 @@ const AboutClient = () => {
                     Bridging the gap between <span className="text-brand-orange italic font-normal">design</span> &amp; <span className="text-brand-orange italic font-normal">logic.</span>
                 </SplitText>
                 <p className="text-gray-300 text-lg leading-relaxed max-w-lg mb-8">
-                    With over 8+ years of engineering experience, I don&apos;t just build apps — I architect scalable, high-performance systems across Android and iOS. I specialize in Kotlin Multiplatform (KMP), real-time WebSocket integrations, and offline-first architectures. From building fan apps for premier football clubs to maintaining mission-critical IT infrastructure, I bridge the gap between design and solid engineering.
+                    With 8+ years of engineering experience, I don&apos;t just build apps — I architect scalable, high-performance systems across Android and iOS. I specialize in Kotlin Multiplatform (KMP), real-time WebSocket integrations, and offline-first architectures. From building fan apps for premier football clubs to maintaining mission-critical IT infrastructure, I bridge the gap between design and solid engineering.
                 </p>
                 <div className="flex gap-4">
                     <a href="#timeline" className="px-8 py-3.5 bg-brand-orange text-brand-dark font-bold rounded-full hover:bg-white transition-all">

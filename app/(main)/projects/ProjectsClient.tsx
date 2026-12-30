@@ -174,7 +174,7 @@ export default function ProjectsClient({ projects, categories }: ProjectsClientP
                                              alt={project.title}
                                              fill
                                              sizes="(min-width: 1024px) 50vw, 100vw"
-                                             className="project-image object-contain drop-shadow-3xl" />
+                                             className="object-contain drop-shadow-3xl" />
                                     </div>
                                 </ViewTransition>
                                 </ClipReveal>
@@ -257,7 +257,7 @@ export default function ProjectsClient({ projects, categories }: ProjectsClientP
                                              alt={project.title}
                                              fill
                                              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                                             className="project-image absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter,transform] duration-700" />
+                                             className="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700" />
                                     </ViewTransition>
                                     </ClipReveal>
                                 ) : (

@@ -12,6 +12,7 @@ import Image from 'next/image';
 import { addHeadingIds } from '@/lib/toc'
 import { TableOfContents } from '@/components/blog/TableOfContents'
 import { LinkedinIcon, TwitterIcon } from '@/components/Icons';
+import { NewsletterInlineForm } from '@/components/NewsletterForm';
 import { formatDate, type CommentItem, type PostDetail, type PostSummary } from '@/types/content'
 
 
@@ -39,7 +40,7 @@ function ImageLightbox({ image, isOpen, onClose }: { image: string, isOpen: bool
           aria-modal="true"
           aria-label="Image viewer"
           data-lenis-prevent
-          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-black/90 z-[120] flex items-center justify-center p-4"
         >
           <m.div
             initial={{ scale: 0.9, opacity: 0 }}
@@ -156,6 +157,15 @@ export default function BlogPostClient({
       });
   };
 
+  const copyLink = async () => {
+      try {
+          await navigator.clipboard.writeText(window.location.href);
+          toast.success("Link copied!");
+      } catch {
+          toast.error("Couldn't copy the link. Please copy it from the address bar.");
+      }
+  };
+
   const handleCommentSubmit = (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
       setCommentError("");
@@ -212,7 +222,7 @@ export default function BlogPostClient({
                 {post.title}
             </SplitText>
             
-            <div className="flex items-center justify-between py-6 border-y border-line border">
+            <div className="flex items-center justify-between py-6 border-y border-line">
                 <div className="flex items-center gap-4">
                     <Image src={post.author?.avatar_url || "/nikola.jpeg"} alt={post.author?.name || "Author"}
                     width={150}
@@ -273,13 +283,13 @@ export default function BlogPostClient({
             </div>
             <div className="flex items-center gap-4">
                 <span className="text-sm font-bold text-ink uppercase tracking-widest">Share:</span>
-                <button onClick={() => window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(post.title)}`, '_blank')} className="w-10 h-10 rounded-full bg-surface-alt flex items-center justify-center hover:bg-brand-orange hover:text-brand-dark transition-all text-ink-muted">
+                <button type="button" aria-label="Share on X" onClick={() => window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(post.title)}`, '_blank')} className="w-10 h-10 rounded-full bg-surface-alt flex items-center justify-center hover:bg-brand-orange hover:text-brand-dark transition-all text-ink-muted">
                     <TwitterIcon className="w-4 h-4" />
                 </button>
-                <button onClick={() => window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`, '_blank')} className="w-10 h-10 rounded-full bg-surface-alt flex items-center justify-center hover:bg-brand-orange hover:text-brand-dark transition-all text-ink-muted">
+                <button type="button" aria-label="Share on LinkedIn" onClick={() => window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`, '_blank')} className="w-10 h-10 rounded-full bg-surface-alt flex items-center justify-center hover:bg-brand-orange hover:text-brand-dark transition-all text-ink-muted">
                     <LinkedinIcon className="w-4 h-4" />
                 </button>
-                <button onClick={() => { navigator.clipboard.writeText(window.location.href); alert("Link copied!"); }} className="w-10 h-10 rounded-full bg-surface-alt flex items-center justify-center hover:bg-brand-orange hover:text-brand-dark transition-all text-ink-muted">
+                <button type="button" aria-label="Copy link" onClick={copyLink} className="w-10 h-10 rounded-full bg-surface-alt flex items-center justify-center hover:bg-brand-orange hover:text-brand-dark transition-all text-ink-muted">
                     <LinkIcon className="w-4 h-4" />
                 </button>
             </div>
@@ -303,7 +313,7 @@ export default function BlogPostClient({
                 {hasLiked ? 'Liked' : 'Like'} ({likes})
             </button>
             <div className="flex items-center gap-2 text-ink-muted font-bold">
-                <MessageSquare className="w-5 h-5" /> {comments.length} Comments
+                <MessageSquare className="w-5 h-5" /> {comments.length} {comments.length === 1 ? "Comment" : "Comments"}
             </div>
         </div>
 
@@ -318,17 +328,17 @@ export default function BlogPostClient({
                 
                 <div className="grid md:grid-cols-2 gap-4 mb-4">
                     <div>
-                        <label className="block text-sm font-bold text-ink mb-2">Name *</label>
-                        <input type="text" name="name" required disabled={isCommenting} className="w-full px-4 py-3 rounded-md border border-line focus:outline-none focus:border-brand-orange bg-surface disabled:opacity-50" placeholder="Your name" />
+                        <label htmlFor="comment-name" className="block text-sm font-bold text-ink mb-2">Name *</label>
+                        <input type="text" id="comment-name" name="name" required disabled={isCommenting} className="w-full px-4 py-3 rounded-md border border-line focus:outline-none focus:border-brand-orange bg-surface disabled:opacity-50" placeholder="Your name" />
                     </div>
                     <div>
-                        <label className="block text-sm font-bold text-ink mb-2">Email (optional)</label>
-                        <input type="email" name="email" disabled={isCommenting} className="w-full px-4 py-3 rounded-md border border-line focus:outline-none focus:border-brand-orange bg-surface disabled:opacity-50" placeholder="Your email (will not be published)" />
+                        <label htmlFor="comment-email" className="block text-sm font-bold text-ink mb-2">Email (optional)</label>
+                        <input type="email" id="comment-email" name="email" disabled={isCommenting} className="w-full px-4 py-3 rounded-md border border-line focus:outline-none focus:border-brand-orange bg-surface disabled:opacity-50" placeholder="Your email (will not be published)" />
                     </div>
                 </div>
                 <div className="mb-6">
-                    <label className="block text-sm font-bold text-ink mb-2">Comment *</label>
-                    <textarea name="content" required disabled={isCommenting} rows={4} className="w-full px-4 py-3 rounded-md border border-line focus:outline-none focus:border-brand-orange bg-surface resize-none disabled:opacity-50" placeholder="Join the discussion..."></textarea>
+                    <label htmlFor="comment-content" className="block text-sm font-bold text-ink mb-2">Comment *</label>
+                    <textarea id="comment-content" name="content" required disabled={isCommenting} rows={4} className="w-full px-4 py-3 rounded-md border border-line focus:outline-none focus:border-brand-orange bg-surface resize-none disabled:opacity-50" placeholder="Join the discussion..."></textarea>
                 </div>
                 <button type="submit" disabled={isCommenting} className="flex items-center gap-2 px-8 py-3 bg-ink text-surface font-bold rounded-full hover:bg-brand-orange transition-colors disabled:opacity-75 shadow-sm">
                     {isCommenting ? 'Posting...' : <><Send className="w-4 h-4" /> Post Comment</>}
@@ -399,8 +409,8 @@ export default function BlogPostClient({
             <m.div variants={fadeInUp} className="grid md:grid-cols-2 gap-8">
                 {relatedPosts.slice(0, 2).map((relPost) => (
                     <Link href={`/blog/${relPost.slug}`} key={relPost.id} className="flex flex-col bg-surface border border-line rounded-sharp overflow-hidden hover:shadow-xl transition-all group">
-                        <div className="aspect-[16/9] overflow-hidden relative bg-surface-alt">
-                            <Image src={relPost.cover_image_url || relPost.image_url || "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800"} fill sizes="(max-width: 768px) 100vw, 33vw" alt={relPost.title} className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-[filter] duration-700" />
+                        <div className="aspect-[4/3] overflow-hidden relative bg-surface-alt">
+                            <Image src={relPost.cover_image_url || relPost.image_url || "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800"} fill sizes="(max-width: 768px) 100vw, 33vw" alt={relPost.title} className="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700" />
                         </div>
                         <div className="p-8 flex-grow flex flex-col">
                             <div className="flex items-center justify-between mb-4">
@@ -410,8 +420,8 @@ export default function BlogPostClient({
                                 <span className="text-xs font-medium text-ink-muted">{formatDate(relPost.created_at)}</span>
                             </div>
                             <h3 className="text-xl font-bold text-ink mb-4 group-hover:text-accent-green transition-colors">{relPost.title}</h3>
-                            <p className="text-ink-muted text-sm leading-relaxed flex-grow line-clamp-3">
-                                {relPost.excerpt}
+                            <p className="text-ink-muted text-sm leading-relaxed line-clamp-3">
+                                {relPost.summary}
                             </p>
                         </div>
                     </Link>
@@ -434,13 +444,7 @@ export default function BlogPostClient({
             <p className="text-gray-300 text-lg mb-10 max-w-xl mx-auto">
                 Join 2,500+ other developers receiving my monthly insights on software architecture, Kotlin patterns, and scaling mobile apps.
             </p>
-            <form className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
-                <input type="email" placeholder="Enter your email address" required 
-                       className="flex-grow px-6 py-4 rounded-full bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all" />
-                <button type="submit" className="px-8 py-4 bg-brand-orange text-brand-dark font-bold rounded-full hover:bg-white transition-colors whitespace-nowrap shadow-lg">
-                    Subscribe Now
-                </button>
-            </form>
+            <NewsletterInlineForm />
         </div>
     </m.section>
     </>

@@ -44,7 +44,7 @@ export default function FeaturedWork({ projects }: { projects: FeaturedProject[]
             {/* 16:9 to match the project cover images, so object-cover doesn't crop their sides */}
             <div className="relative aspect-video rounded-xl overflow-hidden bg-surface-alt">
               {p.image ? (
-                <Image src={p.image} alt={p.title} fill sizes="(min-width: 1024px) 520px, 80vw" className="object-cover transition-[scale,filter] duration-700 group-hover:scale-105 grayscale-[30%] group-hover:grayscale-0" />
+                <Image src={p.image} alt={p.title} fill sizes="(min-width: 1024px) 520px, 80vw" className="object-cover transition-[filter] duration-700 grayscale-[30%] group-hover:grayscale-0" />
               ) : (
                 <div className="absolute inset-0 bg-brand-green/20" />
               )}

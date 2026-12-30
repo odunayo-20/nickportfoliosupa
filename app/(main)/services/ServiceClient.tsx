@@ -220,10 +220,10 @@ const ServiceClient = () => {
             <SplitText className="text-4xl font-extrabold tracking-tighter text-ink mb-6">Ready to scale your product?</SplitText>
             <p className="text-ink-muted text-lg mb-10">Whether you need a full app built from scratch or high-level consulting to fix a bottleneck, let&apos;s talk.</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Link href="contact" className="btn-fill px-8 py-4 bg-brand-orange text-brand-dark font-bold rounded-full transition-colors duration-300 shadow-lg flex items-center gap-2 [--fill:var(--ink)] [--fill-ink:var(--surface)]">
+                <Link href="/contact" className="btn-fill px-8 py-4 bg-brand-orange text-brand-dark font-bold rounded-full transition-colors duration-300 shadow-lg flex items-center gap-2 [--fill:var(--ink)] [--fill-ink:var(--surface)]">
                     Start a Project <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link href="projects" className="btn-fill px-8 py-4 border border-line text-ink font-bold rounded-full hover:border-ink transition-colors duration-300 [--fill:var(--ink)] [--fill-ink:var(--surface)]">
+                <Link href="/projects" className="btn-fill px-8 py-4 border border-line text-ink font-bold rounded-full hover:border-ink transition-colors duration-300 [--fill:var(--ink)] [--fill-ink:var(--surface)]">
                     View Case Studies
                 </Link>
             </div>

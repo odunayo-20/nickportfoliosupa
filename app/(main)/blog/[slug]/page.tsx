@@ -3,6 +3,7 @@ import { getComments, getLikeCount } from "@/actions/interactions";
 import { getSettings } from "@/actions/settings";
 import BlogPostClient from "./BlogPostClient";
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
@@ -52,23 +53,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     
     // Fetch user profile info along with the post
     const post = await getPostBySlug(resolvedParams.slug);
-    
+    if (!post) notFound();
+
     // Fetch related posts (could be refined to fetch by category or tags later)
     const allPublished = await getPublishedPosts();
-    const relatedPosts = allPublished.filter(p => p.id !== post?.id).slice(0, 2);
+    const relatedPosts = allPublished.filter(p => p.id !== post.id).slice(0, 2);
 
-    let comments: Awaited<ReturnType<typeof getComments>> = [];
-    let likesData = { count: 0, hasLiked: false };
-
-    if (post) {
-        // Fetch interactons concurrently
-        const [fetchedComments, fetchedLikes] = await Promise.all([
-            getComments(post.id),
-            getLikeCount(post.id)
-        ]);
-        comments = fetchedComments;
-        likesData = fetchedLikes;
-    }
+    const [comments, likesData] = await Promise.all([
+        getComments(post.id),
+        getLikeCount(post.id),
+    ]);
 
     return <BlogPostClient post={post} relatedPosts={relatedPosts} initialComments={comments} initialLikes={likesData} />;
 }

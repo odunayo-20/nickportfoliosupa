@@ -104,7 +104,7 @@ export default async function RootLayout({
 }>) {
   const settings = await getSettings();
 
-  const personName = settings?.site_title || "Nikola Srdoc";
+  const siteName = settings?.site_title || "Nikola Srdoc — Portfolio";
   const personDescription =
     settings?.meta_description ||
     "Portfolio site showcasing projects, blog posts, and professional services.";
@@ -113,7 +113,7 @@ export default async function RootLayout({
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: personName,
+    name: "Nikola Srdoc",
     url: BASE_URL,
     description: personDescription,
     image: `${BASE_URL}/nikola.jpeg`,
@@ -124,7 +124,7 @@ export default async function RootLayout({
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: personName,
+    name: siteName,
     url: BASE_URL,
     description: personDescription,
   };

@@ -124,17 +124,17 @@ const Footer = () => {
                     </p>
                     <div className="flex gap-3">
                         {socialLinks.linkedin && (
-                            <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-orange hover:text-brand-dark transition-all">
+                            <a href={socialLinks.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-orange hover:text-brand-dark transition-all">
                                 <LinkedinIcon className="w-4 h-4" />
                             </a>
                         )}
                         {socialLinks.github && (
-                            <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-orange hover:text-brand-dark transition-all">
+                            <a href={socialLinks.github} aria-label="GitHub" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-orange hover:text-brand-dark transition-all">
                                 <GithubIcon className="w-4 h-4" />
                             </a>
                         )}
                         {(socialLinks.twitter || socialLinks.x) && (
-                            <a href={socialLinks.twitter || socialLinks.x} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-orange hover:text-brand-dark transition-all">
+                            <a href={socialLinks.twitter || socialLinks.x} aria-label="X" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-orange hover:text-brand-dark transition-all">
                                 <XIcon className="w-4 h-4" />
                             </a>
                         )}
@@ -195,7 +195,6 @@ const Footer = () => {
                     >
                         Cookie Preferences
                     </button>
-                    <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
                 </div>
                 <button
                     onClick={scrollToTop}

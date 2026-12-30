@@ -222,9 +222,9 @@ export default function BlogShowPage() {
                     </div>
 
                     {/* Excerpt */}
-                    {post.excerpt && (
+                    {post.summary && (
                         <div className="mb-8 p-5 bg-slate-50 border-l-4 border-primary/30 rounded-r-lg">
-                            <p className="text-[15px] text-slate-600 italic leading-relaxed">{post.excerpt}</p>
+                            <p className="text-[15px] text-slate-600 italic leading-relaxed">{post.summary}</p>
                         </div>
                     )}
 
@@ -353,7 +353,7 @@ export default function BlogShowPage() {
                                 </p>
                                 <p className="text-xs text-emerald-700 truncate">/blog/{post.slug}</p>
                                 <p className="text-xs text-slate-500 line-clamp-2">
-                                    {post.seo.metaDescription || post.excerpt || "No description."}
+                                    {post.seo.metaDescription || post.summary || "No description."}
                                 </p>
                             </div>
                         </div>

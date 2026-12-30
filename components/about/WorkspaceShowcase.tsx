@@ -121,7 +121,7 @@ export function WorkspaceShowcase() {
         </ClipReveal>
       </m.div>
 
-      <p className="mt-6 text-xs text-white/50 hidden sm:block" aria-hidden="true">Hover the dots to explore the setup.</p>
+      <p className="mt-6 text-xs font-medium text-brand-dark hidden sm:block" aria-hidden="true">Hover the dots to explore the setup.</p>
     </div>
   )
 }

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, ViewTransition } from 'react';
+import { useEffect, useRef, useState, ViewTransition } from 'react';
 import { SplitText } from '@/components/motion/SplitText';
 import { ArrowLeft, ExternalLink, Layers, Zap, Database, Check, ArrowRight, X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { m, AnimatePresence } from 'motion/react'
@@ -28,6 +28,14 @@ function ImageLightbox({ images, initialIndex, isOpen, onClose }: { images: stri
     setWasOpen(isOpen);
     if (isOpen) setCurrentIndex(initialIndex);
   }
+
+  // Keep the current thumbnail in view inside the scrolling strip
+  const strip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = strip.current;
+    const thumb = el?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (el && thumb) el.scrollTo({ left: thumb.offsetLeft - (el.clientWidth - thumb.offsetWidth) / 2 });
+  }, [currentIndex, isOpen]);
 
   const handleNext = () => {
     setCurrentIndex((prev) => (prev + 1) % images.length);
@@ -61,7 +69,7 @@ function ImageLightbox({ images, initialIndex, isOpen, onClose }: { images: stri
           aria-modal="true"
           aria-label="Image viewer"
           data-lenis-prevent
-          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-black/90 z-[120] flex items-center justify-center p-4"
         >
           <m.div
             initial={{ scale: 0.9, opacity: 0 }}
@@ -121,7 +129,8 @@ function ImageLightbox({ images, initialIndex, isOpen, onClose }: { images: stri
                 </div>
 
                 {/* Thumbnail Navigation */}
-                <div className="absolute -bottom-24 left-0 right-0 flex gap-3 justify-center flex-wrap px-4">
+                <div ref={strip} className="absolute -bottom-24 left-0 right-0 overflow-x-auto [scrollbar-width:none]">
+                  <div className="flex gap-3 w-max mx-auto px-4 py-2">
                   {images.map((img, idx) => (
                     <button
                       key={idx}
@@ -129,7 +138,9 @@ function ImageLightbox({ images, initialIndex, isOpen, onClose }: { images: stri
                         e.stopPropagation();
                         setCurrentIndex(idx);
                       }}
-                      className={`relative w-16 h-16 rounded-lg overflow-hidden transition-all ${
+                      aria-label={`Show image ${idx + 1}`}
+                      aria-current={idx === currentIndex}
+                      className={`relative shrink-0 w-16 h-16 rounded-lg overflow-hidden transition-all ${
                         idx === currentIndex
                           ? 'ring-2 ring-brand-orange scale-105'
                           : 'opacity-60 hover:opacity-100'
@@ -137,12 +148,14 @@ function ImageLightbox({ images, initialIndex, isOpen, onClose }: { images: stri
                     >
                       <Image
                         src={img}
-                        alt={`Thumbnail ${idx + 1}`}
+                        alt=""
                         fill
+                        sizes="64px"
                         className="object-cover"
                       />
                     </button>
                   ))}
+                  </div>
                 </div>
               </>
             )}
@@ -198,6 +211,10 @@ function GalleryTile({ src, alt, onOpen }: { src: string; alt: string; onOpen: (
       className={`group rounded-lg overflow-hidden border border-line relative shadow-md hover:shadow-xl transition-motion-safe duration-500 cursor-pointer ${portrait ? 'bg-surface-alt aspect-[3/4]' : 'bg-surface aspect-video md:aspect-square'}`}
       data-cursor="Zoom"
       onClick={onOpen}
+      role="button"
+      tabIndex={0}
+      aria-label={`Open ${alt}`}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onOpen())}
     >
       <Image
         src={src}

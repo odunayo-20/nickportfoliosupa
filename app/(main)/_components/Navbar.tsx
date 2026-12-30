@@ -123,7 +123,7 @@ const Navbar = () => {
 
           {/* Desktop links — hover pill + active underline both slide between items */}
           <div
-            className="hidden md:flex gap-1 lg:gap-2 text-[15px] font-bold tracking-wide"
+            className="hidden lg:flex gap-2 text-[15px] font-bold tracking-wide"
             onMouseLeave={() => setHovered(null)}
           >
             {NAV_LINKS.map((item) => {
@@ -186,14 +186,14 @@ const Navbar = () => {
               </Link>
             </m.div>
 
-            {/* Hamburger — visible below md */}
+            {/* Hamburger — visible below lg */}
             <button
               id="navbar-hamburger"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
               aria-controls="mobile-drawer"
               onClick={() => setMobileOpen(prev => !prev)}
-              className="md:hidden w-11 h-11 bg-surface-alt rounded-full flex items-center justify-center text-ink hover:bg-surface-2 transition-colors"
+              className="lg:hidden w-11 h-11 bg-surface-alt rounded-full flex items-center justify-center text-ink hover:bg-surface-2 transition-colors"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <m.span
@@ -223,7 +223,7 @@ const Navbar = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="md:hidden fixed inset-0 z-[99] bg-black/40 backdrop-blur-sm"
+              className="lg:hidden fixed inset-0 z-[99] bg-black/40 backdrop-blur-sm"
               aria-hidden="true"
             />
 
@@ -233,7 +233,7 @@ const Navbar = () => {
               initial={{ x: '100%' }}
               animate={{ x: 0, transition: { type: 'spring', stiffness: 320, damping: 34 } }}
               exit={{ x: '100%', transition: { duration: 0.25, ease: EASE_OUT } }}
-              className="md:hidden fixed top-0 right-0 z-[100] h-full w-72 max-w-[85vw] bg-surface shadow-2xl flex flex-col"
+              className="lg:hidden fixed top-0 right-0 z-[100] h-full w-72 max-w-[85vw] bg-surface shadow-2xl flex flex-col"
               role="dialog"
               aria-modal="true"
               aria-label="Navigation menu"
@@ -290,7 +290,7 @@ const Navbar = () => {
                 >
                   <Search className="w-4 h-4" />
                 </button>
-                <ThemeSegmented className="min-w-0" />
+                <ThemeSegmented className="min-w-0 [&_svg]:hidden" />
               </div>
 
               {/* Drawer CTA */}

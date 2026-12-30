@@ -133,7 +133,7 @@ export default function BlogClient({ posts, categories }: BlogClientProps) {
                                         {featuredPost.title}
                                     </h3>
                                     <p className="text-ink-muted text-sm sm:text-base lg:text-lg leading-relaxed mb-6 sm:mb-8 line-clamp-3">
-                                        {featuredPost.excerpt}
+                                        {featuredPost.summary}
                                     </p>
                                     <div className="inline-flex items-center gap-2 text-accent-green font-bold group-hover:gap-4 transition-all text-sm sm:text-base">
                                         Read Full Article <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -177,8 +177,8 @@ export default function BlogClient({ posts, categories }: BlogClientProps) {
                                                 </span>
                                             </div>
                                             <h3 className="text-base sm:text-lg font-bold text-ink mb-3 group-hover:text-accent-green transition-colors leading-snug">{post.title}</h3>
-                                            <p className="text-ink-muted text-sm leading-relaxed mb-5 flex-grow line-clamp-2">
-                                                {post.excerpt}
+                                            <p className="text-ink-muted text-sm leading-relaxed mb-5 line-clamp-2">
+                                                {post.summary}
                                             </p>
                                             <div className="text-sm font-bold text-brand-orange flex items-center gap-2 mt-auto">
                                                 Read More <ArrowRight className="w-4 h-4" />

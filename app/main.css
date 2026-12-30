@@ -168,14 +168,6 @@
 
       /* Projects start */
 
-      /* Image Hover Zoom */
-      .project-card:hover .project-image {
-        transform: scale(1.05);
-      }
-      .project-image {
-        transition: transform 0.7s cubic-bezier(0.5, 0, 0, 1);
-      }
-
       /* Projects end */
 
 

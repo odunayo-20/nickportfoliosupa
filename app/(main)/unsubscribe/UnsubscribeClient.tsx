@@ -16,6 +16,7 @@ export default function UnsubscribeClient() {
     const token = searchParams.get("token");
     const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
     const [message, setMessage] = useState("");
+    const [needsConfirm, setNeedsConfirm] = useState(false);
 
     const handleUnsubscribe = async (e?: React.FormEvent) => {
         if (e) e.preventDefault();
@@ -32,6 +33,7 @@ export default function UnsubscribeClient() {
             const useToken = token && email.trim().toLowerCase() === linkEmail.trim().toLowerCase();
             const result = await unsubscribeFromNewsletter(email, useToken ? token : null);
             if (result.success && "confirmationSent" in result && result.confirmationSent) {
+                setNeedsConfirm(true);
                 setStatus("success");
                 setMessage("If that address is subscribed, I've emailed it a confirmation link. Click it to finish unsubscribing.");
             } else if (result.success) {
@@ -59,24 +61,25 @@ export default function UnsubscribeClient() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
-                        className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl space-y-6"
+                        className="bg-surface-alt border border-line rounded-2xl p-8 shadow-2xl space-y-6"
                     >
                         <div className="text-center space-y-2">
-                            <h1 className="text-3xl font-bold tracking-tight text-white">Unsubscribe</h1>
-                            <p className="text-muted-foreground">
+                            <h1 className="text-3xl font-bold tracking-tight text-ink">Unsubscribe</h1>
+                            <p className="text-ink-muted">
                                 We&apos;re sorry to see you go. Enter your email to confirm.
                             </p>
                         </div>
 
                         <form onSubmit={handleUnsubscribe} className="space-y-4">
                             <div className="relative group">
-                                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
+                                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-muted group-focus-within:text-primary transition-colors" />
                                 <input
                                     type="email"
+                                    aria-label="Email address"
                                     placeholder="your@email.com"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
+                                    className="w-full bg-surface border border-line rounded-xl py-3 pl-10 pr-4 text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
                                     disabled={status === "loading"}
                                     required
                                 />
@@ -103,7 +106,7 @@ export default function UnsubscribeClient() {
                         key="success"
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="bg-white/5 backdrop-blur-xl border border-emerald-500/20 rounded-2xl p-8 shadow-2xl text-center space-y-6"
+                        className="bg-surface-alt border border-emerald-500/20 rounded-2xl p-8 shadow-2xl text-center space-y-6"
                     >
                         <div className="flex justify-center">
                             <div className="w-16 h-16 rounded-full bg-emerald-500/10 flex items-center justify-center">
@@ -111,8 +114,8 @@ export default function UnsubscribeClient() {
                             </div>
                         </div>
                         <div className="space-y-2">
-                            <h2 className="text-2xl font-bold text-white">Unsubscribed</h2>
-                            <p className="text-muted-foreground">
+                            <h2 className="text-2xl font-bold text-ink">{needsConfirm ? "Check your inbox" : "Unsubscribed"}</h2>
+                            <p className="text-ink-muted">
                                 {message}
                             </p>
                         </div>
@@ -125,7 +128,7 @@ export default function UnsubscribeClient() {
                         key="error"
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="bg-white/5 backdrop-blur-xl border border-red-500/20 rounded-2xl p-8 shadow-2xl text-center space-y-6"
+                        className="bg-surface-alt border border-red-500/20 rounded-2xl p-8 shadow-2xl text-center space-y-6"
                     >
                         <div className="flex justify-center">
                             <div className="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center">
@@ -133,8 +136,8 @@ export default function UnsubscribeClient() {
                             </div>
                         </div>
                         <div className="space-y-2">
-                            <h2 className="text-2xl font-bold text-white">Oops!</h2>
-                            <p className="text-muted-foreground">
+                            <h2 className="text-2xl font-bold text-ink">Oops!</h2>
+                            <p className="text-ink-muted">
                                 {message}
                             </p>
                         </div>

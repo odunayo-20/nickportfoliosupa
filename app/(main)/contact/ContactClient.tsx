@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState, useTransition } from 'react'
-import { Mail, MapPin, Clock, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react'
+import { ChevronDown, Mail, MapPin, Clock, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react'
 import { sendMessage } from '@/actions/message'
 import { m, useInView } from 'motion/react'
 import { SplitText } from '@/components/motion/SplitText'
@@ -118,9 +118,9 @@ const ContactClient = () => {
 
             {/* LEFT — Contact Details */}
             <m.div variants={fadeInUp} className="lg:col-span-5 min-w-0">
-              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tighter text-ink mb-6 sm:mb-8">
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tighter text-ink mb-6 sm:mb-8">
                 Contact Details
-              </h1>
+              </h2>
 
               {/* Availability badge */}
               <div className="inline-flex items-center gap-3 px-4 py-2 bg-surface-alt border border-accent-green/20 rounded-full mb-8 sm:mb-10">
@@ -156,7 +156,7 @@ const ContactClient = () => {
                   </div>
                   <div>
                     <span className="block text-xs font-bold text-ink-muted uppercase tracking-widest mb-1">Location</span>
-                    <span className="text-base sm:text-lg font-semibold text-ink">Zadar, Croatia (GMT+2)</span>
+                    <span className="text-base sm:text-lg font-semibold text-ink">Zadar, Croatia (Central European Time)</span>
                     <span className="block text-sm text-ink-muted mt-1">Available for remote collaboration worldwide.</span>
                   </div>
                 </div>
@@ -217,7 +217,7 @@ const ContactClient = () => {
 
             {/* RIGHT — Form card */}
             <m.div variants={fadeInUp} className="lg:col-span-7 min-w-0 delay-100">
-              <div className="bg-surface p-6 sm:p-8 md:p-12 border border-line rounded-sharp shadow-xl shadow-gray-100/50 relative overflow-hidden">
+              <div className="bg-surface p-6 sm:p-8 md:p-12 border border-line rounded-sharp shadow-xl shadow-gray-100/50 dark:shadow-black/30 relative overflow-hidden">
                 {/* Decorative blob */}
                 <div className="absolute top-0 right-0 w-32 h-32 bg-brand-orange/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
 
@@ -288,13 +288,13 @@ const ContactClient = () => {
                       {/* Service */}
                       <div>
                         <label htmlFor="subject" className="form-label">Subject / Service Needed</label>
+                        <div className="relative">
                         <select
                           id="subject"
                           name="subject"
                           value={form.subject}
                           onChange={handleChange}
-                          className="form-input appearance-none bg-no-repeat bg-[right_1.25rem_center] bg-[length:1em_1em] cursor-pointer"
-                          style={{ backgroundImage: "url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')" }}
+                          className="form-input appearance-none pr-12 cursor-pointer"
                           disabled={isLoading}
                         >
                           <option value="">Select an option</option>
@@ -304,6 +304,8 @@ const ContactClient = () => {
                           <option value="Technical Consulting">Technical Consulting</option>
                           <option value="Other Inquiry">Other Inquiry</option>
                         </select>
+                        <ChevronDown aria-hidden="true" className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted pointer-events-none" />
+                        </div>
                       </div>
 
                       {/* Budget */}

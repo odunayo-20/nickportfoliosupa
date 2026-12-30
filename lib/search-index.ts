@@ -15,7 +15,7 @@ const PAGES: SearchEntry[] = [
   { kind: 'page', title: 'Cookie policy', href: '/cookies' },
 ]
 
-type Row = { slug?: string; title?: string; category?: string | null; tech_stack?: string[] | null; tags?: string[] | null; excerpt?: string | null }
+type Row = { slug?: string; title?: string; category?: string | null; tech_stack?: string[] | null; tags?: string[] | null; summary?: string | null }
 
 /** Small index for the ⌘K palette: static pages + published projects and posts (cached actions). */
 export async function getSearchIndex(): Promise<SearchEntry[]> {
@@ -39,7 +39,7 @@ export async function getSearchIndex(): Promise<SearchEntry[]> {
       title: p.title!,
       href: `/blog/${p.slug}`,
       hint: p.category ?? undefined,
-      keywords: [...(p.tags ?? []), p.excerpt ?? ''].join(' ').slice(0, 300),
+      keywords: [...(p.tags ?? []), p.summary ?? ''].join(' ').slice(0, 300),
     }))
   return [...PAGES, ...proj, ...blog]
 }
