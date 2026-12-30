@@ -25,7 +25,7 @@ const TOPICS: { key: TopicKey; label: string; tab: string; color: string }[] = [
 const STATS = [
     { value: "20+", label: "Project Completed" },
     { value: "5+", label: "Industry Covered" },
-    { value: "5+", label: "Years of Experience" },
+    { value: "8+", label: "Years of Experience" },
 ]
 
 

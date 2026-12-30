@@ -442,7 +442,7 @@ export default function BlogPostClient({
             <MailOpen className="w-12 h-12 text-brand-orange mx-auto mb-6" />
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tighter mb-6">Stay in the Loop</h2>
             <p className="text-gray-300 text-lg mb-10 max-w-xl mx-auto">
-                Join 2,500+ other developers receiving my monthly insights on software architecture, Kotlin patterns, and scaling mobile apps.
+                Get my monthly insights on software architecture, Kotlin patterns, and scaling mobile apps.
             </p>
             <NewsletterInlineForm />
         </div>

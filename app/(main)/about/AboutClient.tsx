@@ -101,7 +101,7 @@ const AboutClient = () => {
             <m.span variants={fadeInUp} className="text-brand-orange font-semibold flex items-center gap-2 text-sm mb-4">
                 <span className="w-4 h-[2px] bg-brand-orange"></span> Professional Timeline
             </m.span>
-            <SplitText className="text-4xl md:text-5xl font-extrabold tracking-tighter text-ink mb-16">10+ Years of Building.</SplitText>
+            <SplitText className="text-4xl md:text-5xl font-extrabold tracking-tighter text-ink mb-16">8+ Years of Building.</SplitText>
             
             <Timeline className="space-y-16">
                 
