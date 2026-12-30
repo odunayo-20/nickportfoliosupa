@@ -107,14 +107,14 @@ export default function BlogClient({ posts, categories }: BlogClientProps) {
                     {featuredPost && (
                         <>
                             <h2 className="text-xl sm:text-2xl font-extrabold tracking-tighter text-ink mb-6 sm:mb-10 border-b border-line pb-4">Featured Article</h2>
-                            <Link href={`/blog/${featuredPost.slug}`} data-cursor="Read" className="group flex flex-col lg:grid lg:grid-cols-2 gap-0 lg:gap-10 items-stretch bg-surface border border-line rounded-sharp overflow-hidden hover:shadow-xl transition-shadow article-card block">
+                            <Link href={`/blog/${featuredPost.slug}`} data-cursor="Read" className="group flex flex-col lg:grid lg:grid-cols-2 gap-0 lg:gap-10 items-stretch bg-surface border border-line rounded-sharp overflow-hidden hover:shadow-xl transition-shadow block">
                                 <div className="aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[380px] overflow-hidden bg-surface-alt relative flex-shrink-0">
                                     <ClipReveal className="absolute inset-0">
                                     <Image
                                         src={featuredPost.cover_image_url || featuredPost.image_url || "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1200"}
                                         fill
                                         alt={featuredPost.title}
-                                        className="article-image absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                                        className="absolute inset-0 w-full h-full object-cover"
                                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 50vw"
                                     />
                                     </ClipReveal>
@@ -153,14 +153,14 @@ export default function BlogClient({ posts, categories }: BlogClientProps) {
                         <div className="glow-group grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
                             {otherPosts.slice(0, visibleCount).map((post, index) => (
                                 <m.div variants={fadeInUp} key={post.id || index} initial="hidden" animate="visible" custom={index}>
-                                    <Link href={`/blog/${post.slug}`} data-cursor="Read" className="glow-card article-card flex flex-col h-full bg-surface border border-line rounded-sharp overflow-hidden hover:shadow-xl transition-shadow group block">
+                                    <Link href={`/blog/${post.slug}`} data-cursor="Read" className="glow-card flex flex-col h-full bg-surface border border-line rounded-sharp overflow-hidden hover:shadow-xl transition-shadow group block">
                                         <div className="aspect-[4/3] overflow-hidden relative bg-surface-alt flex-shrink-0">
                                             <ClipReveal className="absolute inset-0" delay={(index % 3) * 0.08}>
                                             <Image
                                                 src={post.cover_image_url || post.image_url || "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800"}
                                                 fill
                                                 alt={post.title}
-                                                className="article-image absolute inset-0 w-full h-full object-cover transition-all duration-700"
+                                                className="absolute inset-0 w-full h-full object-cover"
                                                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                             />
                                             </ClipReveal>

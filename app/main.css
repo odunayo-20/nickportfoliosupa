@@ -179,17 +179,6 @@
       /* Projects end */
 
 
-      /* Blog start */
-        /* Article Hover Effects */
-      .article-card:hover .article-image {
-        transform: scale(1.05);
-      }
-      .article-image {
-        transition: transform 0.7s cubic-bezier(0.5, 0, 0, 1);
-      }
-      /* Blog end */
-
-
       /* Services page start */
 
           /* Service Row Hover */
