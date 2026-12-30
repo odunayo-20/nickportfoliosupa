@@ -108,7 +108,7 @@ export default function BlogClient({ posts, categories }: BlogClientProps) {
                         <>
                             <h2 className="text-xl sm:text-2xl font-extrabold tracking-tighter text-ink mb-6 sm:mb-10 border-b border-line pb-4">Featured Article</h2>
                             <Link href={`/blog/${featuredPost.slug}`} data-cursor="Read" className="group flex flex-col lg:grid lg:grid-cols-2 gap-0 lg:gap-10 items-stretch bg-surface border border-line rounded-sharp overflow-hidden hover:shadow-xl transition-shadow block">
-                                <div className="aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[380px] overflow-hidden bg-surface-alt relative flex-shrink-0">
+                                <div className="aspect-[4/3] overflow-hidden bg-surface-alt relative flex-shrink-0">
                                     <ClipReveal className="absolute inset-0">
                                     <Image
                                         src={featuredPost.cover_image_url || featuredPost.image_url || "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1200"}

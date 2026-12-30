@@ -244,7 +244,7 @@ export default function BlogPostClient({
                      alt={post.title} 
                      fill
                      sizes='(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw'
-                     className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" 
+                     className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700" 
                      />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
                   <div className="bg-surface/90 p-4 rounded-full backdrop-blur-sm opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-[opacity,scale] duration-300">
@@ -400,7 +400,7 @@ export default function BlogPostClient({
                 {relatedPosts.slice(0, 2).map((relPost) => (
                     <Link href={`/blog/${relPost.slug}`} key={relPost.id} className="flex flex-col bg-surface border border-line rounded-sharp overflow-hidden hover:shadow-xl transition-all group">
                         <div className="aspect-[16/9] overflow-hidden relative bg-surface-alt">
-                            <Image src={relPost.cover_image_url || relPost.image_url || "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800"} fill sizes="(max-width: 768px) 100vw, 33vw" alt={relPost.title} className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 group-hover:scale-105 transition-transform duration-700" />
+                            <Image src={relPost.cover_image_url || relPost.image_url || "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800"} fill sizes="(max-width: 768px) 100vw, 33vw" alt={relPost.title} className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-[filter] duration-700" />
                         </div>
                         <div className="p-8 flex-grow flex flex-col">
                             <div className="flex items-center justify-between mb-4">
